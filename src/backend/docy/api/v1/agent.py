@@ -15,9 +15,6 @@ from fastapi import (
     Path,
     Query,
     Response,
-    File,  # temporary: package/import test endpoint
-    Form,  # temporary: package/import test endpoint
-    UploadFile,  # temporary: package/import test endpoint
 )
 
 from sqlmodel import select
@@ -538,54 +535,3 @@ async def get_agent_json(
     return R.format(agent_json)
 
 
-# Temporary test endpoints: agent .docy package export/import
-# (calls AgentPackageManager directly; remove after verification)
-
-@router.get("/{agent_id}/package/export")
-async def package_export(
-    agent_id: str,
-    request: Request,
-    db: AsyncSession = Depends(api_async_db),
-    token: str = Depends(oauth2_scheme),
-):
-    """Export an agent as a .docy package (temporary test endpoint)."""
-    from io import BytesIO
-
-    from fastapi.responses import StreamingResponse
-
-    from docy.services.agent.agent_package import AgentPackageManager
-
-    zip_bytes, file_name = await AgentPackageManager(db).export_package(agent_id)
-    return StreamingResponse(
-        BytesIO(zip_bytes),
-        media_type="application/zip",
-        headers={"Content-Disposition": f'attachment; filename="{file_name}"'},
-    )
-
-
-@router.post("/package/import")
-async def package_import(
-    request: Request,
-    file: UploadFile = File(...),
-    name: Optional[str] = Form(None),
-    email: Optional[str] = Form(None),
-    db: AsyncSession = Depends(api_async_db),
-    token: str = Depends(oauth2_scheme),
-):
-    """Import a .docy package into the user's personal space
-    (temporary test endpoint; defaults to the current logged-in user, or specify via email).
-    """
-    from docy.models import User
-    from docy.services.agent.agent_package import AgentPackageManager
-    from docy.utils import get_mock_request
-    from docy.utils.sql_query import async_retrieve_object
-
-    user = request.user
-    if email:
-        user = await async_retrieve_object(db, User, condition=[User.email == email])
-        if not user:
-            raise PE.ObjectNotFound(f"User not found (email={email})")
-    manager = AgentPackageManager(db, request=get_mock_request(user=user))
-    file_bytes = await file.read()
-    result = await manager.import_package(file_bytes, name=name)
-    return R.format(result)

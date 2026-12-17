@@ -286,7 +286,7 @@ def build_web(
         "--api-base",
         help=(
             "Backend base URL baked into the frontend bundle, e.g. "
-            "http://192.168.1.100:3000. Default: http://127.0.0.1:<server port>."
+            "http://192.0.2.10:3000. Default: http://127.0.0.1:<server port>."
         ),
         show_default=False,
     ),

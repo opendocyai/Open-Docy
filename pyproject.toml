@@ -182,6 +182,58 @@ line-length = 100
 [tool.hatch.build.targets.wheel]
 packages = ["src/backend/docy"]
 license-files = ["LICENSE.md", "THIRD_PARTY_NOTICES.md"]
+# Never ship the plaintext AI source, local build artifacts or databases.
+exclude = [
+    "src/backend/docy/ai",
+    "src/backend/docy/ai-bin",
+    "src/backend/docy/ai-old",
+    "src/backend/docy/dist",
+    "src/backend/docy/dist_all",
+    "src/backend/docy/storage",
+    "src/backend/docy/docy.db",
+    "src/backend/docy/test.py",
+    "src/backend/docy/powershell.ps1",
+    "**/__pycache__",
+    "**/*.pyc",
+    "**/.env",
+    "**/.env.*",
+    "**/*.db",
+]
+
+[tool.hatch.build.targets.sdist]
+# The sdist is a source snapshot; keep secrets and build outputs out of it.
+exclude = [
+    "/.env",
+    "/.env.*",
+    "/settings.ini",
+    "/settings_test.ini",
+    "/.venv",
+    "/.venv*",
+    "/checkpoints.db",
+    "/app.db",
+    "/docy.db",
+    "/temp",
+    "/temp_test",
+    "/logs",
+    "/dist",
+    "/docker/context",
+    "/pyarmor-*.zip",
+    "/pyarmor-regcode-*.txt",
+    "/src/backend/dist",
+    "/src/backend/docy/ai",
+    "/src/backend/docy/ai-bin",
+    "/src/backend/docy/ai-old",
+    "/src/backend/docy/dist",
+    "/src/backend/docy/dist_all",
+    "/src/backend/docy/storage",
+    "/src/backend/docy/docy.db",
+    "/src/frontend/.env",
+    "/src/frontend/node_modules",
+    "/.claude",
+    "/.vscode",
+    "**/*.db",
+    "**/*.db-*",
+]
 
 # The built frontend (src/frontend/dist-web) is shipped inside the wheel so
 # that installed users get the UI without Node. Build it first: `docy build-web`.

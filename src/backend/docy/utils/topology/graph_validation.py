@@ -352,7 +352,7 @@ def init_component(current_node, except_input):
     return result
 
 
-def verify_graph(template, run_type, run_node=None, except_input=True):
+def verify_graph(template, run_type, run_node=None, except_input=True, *, error_intro=None):
     graphs = process_graph_json(template, run_node, run_type)
     verify_result = []
     for graph in graphs:
@@ -360,7 +360,7 @@ def verify_graph(template, run_type, run_node=None, except_input=True):
     errors = [e['error'] for e in verify_result if e['error']]
     msg = ''
     if errors:
-        msg = "Validation failed. Please fix the following nodes before saving or running:<br/>"
+        msg = error_intro or "Validation failed. Please fix the following nodes before saving or running:<br/>"
         msg += '<br/>'.join(errors)
     return msg
 

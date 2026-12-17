@@ -4,6 +4,8 @@ Covers the original placeholder refusal (handoff doc P0-4b), the AES secret
 length validation and the password length range check.
 """
 
+import secrets
+
 import pytest
 
 from docy.core.security_guard import assert_secrets_not_default
@@ -71,9 +73,9 @@ def test_placeholder_secret_raises(value):
 
 
 def test_real_secrets_pass():
-    _set_secret("DEFAULT", "secret", "kd/Ba+}rU^~gNO1E")
-    _set_secret("Security", "api_key", "kR7y3Wf9L4N1r8M2tE5V6XaO9Y5u7B")
-    _set_secret("Security", "secret_key", "lE5v3U0J2bL4m8Q6R7P6y7WqD8O1nY")
+    _set_secret("DEFAULT", "secret", secrets.token_hex(8))
+    _set_secret("Security", "api_key", secrets.token_hex(16))
+    _set_secret("Security", "secret_key", secrets.token_hex(16))
     _set_secret("Security", "jwt_secret_key", "a" * 64)
     assert_secrets_not_default()
 
@@ -99,7 +101,7 @@ def test_valid_aes_key_length_passes(length):
 
 def test_secret_length_is_measured_in_utf8_bytes():
     # 16 characters but 48 UTF-8 bytes is not a valid AES key size.
-    _set_secret("DEFAULT", "secret", "密" * 16)
+    _set_secret("DEFAULT", "secret", chr(0x20AC) * 16)
     with pytest.raises(RuntimeError, match="UTF-8"):
         assert_secrets_not_default()
 

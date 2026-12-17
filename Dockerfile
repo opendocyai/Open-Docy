@@ -29,8 +29,10 @@ WORKDIR /app
 COPY pyproject.toml uv.lock build_hooks.py README.md LICENSE.md THIRD_PARTY_NOTICES.md ./
 RUN uv sync --frozen --no-install-project
 
-# Application source; src/backend/docy/ai is excluded via .dockerignore.
-COPY src ./src
+# Application source. Copy only what the runtime needs; the legacy
+# src/backend/dist tree and the local ai/ build are intentionally excluded.
+COPY src/backend/docy ./src/backend/docy
+COPY src/frontend/dist-web ./src/frontend/dist-web
 
 # Encrypted AI plugin for linux.x86_64. Prepare once by extracting
 # ai-linux_x86_64-python312.zip into docker/context/ai/
@@ -42,6 +44,10 @@ COPY sample/sample.docy ./sample/
 
 # Install the project itself (editable; dependencies are already cached).
 RUN uv sync --frozen
+
+# Drop build-time bytecode caches outside the virtualenv so the image scanner
+# can enforce a strict allowlist.
+RUN find /app -path /app/.venv -prune -o -type d -name __pycache__ -prune -exec rm -rf {} +
 
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 COPY docker/settings.ini.template /app/settings.ini.template

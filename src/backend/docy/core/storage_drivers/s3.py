@@ -18,6 +18,15 @@ from docy.core.settings import project_settings as settings
 
 LOG = logger.bind(module="s3")
 
+# Fail fast when the storage endpoint is unreachable (bad network / proxy down /
+# MinIO not started). botocore defaults are a 60s connect timeout plus legacy
+# retries (up to 5 attempts), which can hang a user-facing request far past its
+# own timeout. max_attempts=2 means 3 attempts in total.
+_CLIENT_TIMEOUT_CONFIG = {
+    "connect_timeout": 10,
+    "read_timeout": 60,
+    "retries": {"mode": "standard", "max_attempts": 2},
+}
 
 
 class S3Client:
@@ -40,14 +49,25 @@ class S3Client:
                 "aws_access_key_id": aws_access_key_id,
                 "aws_secret_access_key": aws_secret_access_key,
                 "aws_session_token": aws_session_token,
-                "config": Config(signature_version="s3v4", s3={"addressing_style": "virtual"}),
+                "config": Config(
+                    signature_version="s3v4",
+                    s3={"addressing_style": "virtual"},
+                    **_CLIENT_TIMEOUT_CONFIG,
+                ),
             }
         if settings.s3.driver_type.lower() == "s3":
             params["aws_session_token"] = aws_session_token
-            params["config"] = Config(signature_version="s3v4", s3={"addressing_style": "virtual"})
+            params["config"] = Config(
+                signature_version="s3v4",
+                s3={"addressing_style": "virtual"},
+                **_CLIENT_TIMEOUT_CONFIG,
+            )
         else:
             params["endpoint_url"] = endpoint_url
-            params["config"] = Config(signature_version="s3v4")
+            params["config"] = Config(
+                signature_version="s3v4",
+                **_CLIENT_TIMEOUT_CONFIG,
+            )
         self.client = boto3.client(
             self.service_name,
             **params,
@@ -106,9 +126,15 @@ class S3Client:
 
         return None
 
-    def download_file_to_stream(self, key: str) -> Optional[bytes]:
+    def download_file_to_stream(
+        self, key: str, raise_on_error: bool = False
+    ) -> Optional[bytes]:
         """
         @param key S3 object key
+        @param raise_on_error Re-raise transport errors (connect / read timeouts,
+            dropped connections) instead of returning None. A missing object is
+            reported by ClientError and still returns None, because "not there"
+            is a normal answer for optional references.
         @return File content as bytes, or None
         """
         try:
@@ -129,6 +155,8 @@ class S3Client:
             )
         except Exception as e:
             LOG.error(f"download_file_to_stream key<{key}> error: {str(e)}")
+            if raise_on_error:
+                raise
 
         return None
 

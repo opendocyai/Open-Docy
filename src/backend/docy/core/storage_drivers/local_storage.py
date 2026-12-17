@@ -76,14 +76,28 @@ class LocalStorage(object):
             logger.error(f"download local file {key} failed: {e}")
             raise e
 
-    def download_file_to_stream(self, key: str)-> Optional[bytes]:
+    def download_file_to_stream(
+        self, key: str, raise_on_error: bool = False
+    ) -> Optional[bytes]:
+        """Same contract as S3Client.download_file_to_stream.
+
+        A missing key returns None in both modes ("not there" is a normal answer
+        for optional references); other I/O failures are returned as None unless
+        raise_on_error is set, so callers that must not mask them can opt in.
+        """
         try:
             node = self.client.node(f"{BUCKET_NAME}:{key}")
             with node.open("rb") as f:
                 return f.read()
+        except FileNotFoundError as e:
+            # genro_storage.StorageNotFoundError also derives from FileNotFoundError
+            logger.error(f"download local file {key} failed: {e}")
+            return None
         except Exception as e:
             logger.error(f"download local file {key} failed: {e}")
-            raise e
+            if raise_on_error:
+                raise
+            return None
 
     def delete_file(self, key: str) -> None:
         """

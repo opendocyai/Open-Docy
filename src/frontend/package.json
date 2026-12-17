@@ -49,8 +49,7 @@
     "preview:web": "vite preview --outDir dist-web",
     "gen:components": "node scripts/generate-components-index.js",
     "gen:index": "node scripts/generate-index.js",
-    "gen": "npm run gen:components && npm run gen:index",
-    "lint": "eslint src"
+    "gen": "npm run gen:components && npm run gen:index"
   },
   "peerDependencies": {
     "@ant-design/icons-vue": "^7.0.1",
@@ -118,9 +117,6 @@
     "vite": "^8.2.4",
     "vite-plugin-dts": "^5.0.3",
     "vue-json-pretty": "^2.6.0",
-    "vue-tsc": "^3.3.11",
-    "eslint": "^9.0.0",
-    "eslint-plugin-vue": "^10.0.0",
-    "@typescript-eslint/parser": "^8.0.0"
+    "vue-tsc": "^3.3.11"
   }
 }

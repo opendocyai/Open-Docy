@@ -57,7 +57,7 @@ from docy.services.auth.utils.device import get_or_create_browser_id, BROWSER_ID
 from docy.services.auth.utils.user import EmailEvevt, generate_sms_code, valid_sms_code
 from docy.services.auth.manager import UserManager
 from docy.services.auth.utils.security import APIOAuth2PasswordBearer
-from docy.exceptions.exception import AuthenticateError, ValidationCodeError
+from docy.exceptions.exception import AuthenticateError, NoPermission, ValidationCodeError
 
 router = APIRouter(tags=["Auth"], prefix="/auth")
 
@@ -73,7 +73,6 @@ async def secret_key():
     bytes to obtain the final key.
     """
     key = get_random_strs()
-    print(key)
     o_secret = settings.default.secret.encode()
     base64_secret = base64.b64encode(o_secret).decode()  # The key to encrypt
     _, content = ecb_encrypt(key, base64_secret)
@@ -279,9 +278,14 @@ async def reset_password(
     token: str = Depends(oauth2_scheme),
     db: AsyncSession = Depends(api_async_db),
 ):
-    """***Reset the password while not logged in***<br>
-    Note: the old password is not required in this case.
+    """Reset the password of the currently authenticated user.
+
+    The form email must match the authenticated user. This endpoint is not a
+    password-recovery endpoint; see the email verification flow for that.
     """
+    current_email = getattr(request.user, "email", None)
+    if not current_email or current_email.lower() != form_data.email.lower():
+        raise NoPermission
     manager = UserManager(db, request=request)
     await manager.reset_password(
         email=form_data.email.lower(), password=form_data.password

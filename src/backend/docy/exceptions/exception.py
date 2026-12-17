@@ -282,6 +282,13 @@ class AgentPackageFormatError(ProjectBaseException):
     code = status.HTTP_400_BAD_REQUEST
 
 
+class AgentPackageStorageUnavailable(ProjectBaseException):
+    """Object storage unreachable (network down / proxy off / connect timeout)."""
+
+    detail = "File storage is unavailable. Check the network or proxy settings and try again."
+    code = status.HTTP_503_SERVICE_UNAVAILABLE
+
+
 class EmailInviteError(ProjectBaseException):
     detail = "Invitation error."
     code = status.HTTP_400_BAD_REQUEST

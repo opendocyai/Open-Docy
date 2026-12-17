@@ -108,13 +108,6 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/(marketplace)/pre-built-ai-agents/': RouteRecordInfo<
-      '/(marketplace)/pre-built-ai-agents/',
-      '/pre-built-ai-agents',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
     '/(setting)/audit-logs/': RouteRecordInfo<
       '/(setting)/audit-logs/',
       '/audit-logs',
@@ -491,14 +484,6 @@ declare module 'vue-router/auto-routes' {
     'src/pages/(default)/team-workspace/components/team-information/index.vue': {
       routes:
         | '/(default)/team-workspace/components/team-information/'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/(marketplace)/pre-built-ai-agents/index.vue': {
-      routes:
-        | '/(marketplace)/pre-built-ai-agents/'
       views:
         | never
       pathParamNames:

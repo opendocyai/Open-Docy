@@ -14,7 +14,7 @@ const router = useRouter();
 
 function toWhere() {
 	if (mainStore.isLogin) {
-		router.push('/dashboard');
+		router.push('/agent');
 	} else {
 		router.push('/login');
 	}

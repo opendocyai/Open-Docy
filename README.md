@@ -159,6 +159,8 @@ The `docy` command ships a management CLI that operates directly on the local SQ
 ```bash
 uv run docy agent list --email user@example.com             # list a user's agents
 uv run docy agent get --agent-id <id>                       # agent details
+uv run docy agent export --agent-id <id>                    # package the agent into a .docy archive
+uv run docy agent import --file my-agent.docy --email user@example.com   # import a .docy package
 uv run docy activity list --email user@example.com          # list a user's tasks
 uv run docy activity get --activity-id <id>                 # task details
 uv run docy activity webhook --activity-id <id> --on|--off  # toggle webhook push
@@ -190,6 +192,18 @@ Interactive API docs (Swagger UI) are served at `/docs` while the server is runn
 ## Open Docy vs Docy AI
 
 Open Docy is the free, self-hosted edition of the Docy AI Agent OS. Both editions use the same node types, so an agent designed in Open Docy carries over to Docy AI — cloud or on-premise — without redesign.
+
+**Agents exported from Docy AI import directly into Open Docy.** Export an agent you created in Docy AI as a `.docy` package, then import it with the CLI. No conversion step is needed:
+
+```bash
+uv run docy agent import --file my-agent.docy --email user@example.com   # --name renames it
+```
+
+The agent lands in that user's personal workspace with its canvas, document templates and their field markings, the sample and result files it references, and its logo and preview image. Docy AI refuses to export agents that contain Knowledge or compliance-policy nodes, fail validation, or have no input node. Keep in mind:
+
+- Custom nodes are not supported in Open Docy.
+- Templates exported without field markings are not extracted automatically. Mark the fields or run extraction again.
+- References to files that are not in the package are removed and reported in the import warnings.
 
 | Open Docy | Docy AI  |
 |---|---|

@@ -88,6 +88,16 @@ docker build -t open-docy:latest .
 
 The image is `linux/amd64`; building it on an x86_64 host runs at native speed.
 
+Before pushing, scan the image. The command exits non-zero when it finds files
+outside the allowlist, forbidden files, non-pyarmor AI code, credential
+patterns, or values from local configuration files:
+
+```bash
+python docker/scan_image.py --image open-docy:latest
+# optional: compare against real local settings without printing their values
+python docker/scan_image.py --image open-docy:latest --deny-file settings.ini
+```
+
 The project publishes to Docker Hub (`opendocy/open-docy:latest`). To publish to your own registry:
 
 ```bash

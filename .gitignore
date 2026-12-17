@@ -23,4 +23,24 @@ Thumbs.db
 
 # Local configuration
 .env
+.env.*
+!.env.sample
 settings.ini
+settings_test.ini
+
+# Runtime data and local build artifacts
+src/backend/docy/storage/
+docker/context/
+logs/
+temp/
+temp_test/
+*.db
+*.db-*
+*.log
+.pytest_cache/
+.ruff_cache/
+.claude/
+pyarmor-*.zip
+pyarmor-regcode-*.txt
+src/frontend/dist-web/
+node_modules/

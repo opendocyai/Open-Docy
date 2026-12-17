@@ -3,6 +3,7 @@
 # @Author  : yanjia
 # @File    : node.py
 # @Desc    : None
+import copy
 from typing import Optional
 
 from fastapi import (
@@ -90,6 +91,11 @@ async def custom_node_check_save(
         return R.format(data={"error": str(exc)}, msg=OPERATION_ERROR_MSG, code=400)
 
     if code_result:
+        # Agent codes are issued as "{user_id}-{uuid}" (pre_add_code). Reject
+        # another user's code before touching their draft.
+        current_user_id = getattr(request.user, "id", None)
+        if not current_user_id or not str(raw_code.agent_code).startswith(f"{current_user_id}-"):
+            raise InvalidOperationCode
         info = await get_from_cache(raw_code.agent_code) or {}
         agent_id = info.get("agent_id")
         if not agent_id:
@@ -104,11 +110,14 @@ async def custom_node_check_save(
                 display_name=code_result.get("display_name", ""),
                 description=code_result.get("description", ""),
                 code=raw_code.code,
-                extra=code_result,
+                # Keep extra and the variables list independent: the save path
+                # merges the entered secret values into the variables dicts, and
+                # sharing them would write plaintext into extra (P0-02).
+                extra=copy.deepcopy(code_result),
                 is_extract=raw_code.is_extract,
             ),
             required_variables=required_variables,
-            code_result_variables=code_result.get("variables", []),
+            code_result_variables=copy.deepcopy(code_result.get("variables", [])),
         )
         data = CheckSaveResponseCustomComponent.model_validate(node_result).model_dump()
         return R.format(data=data)

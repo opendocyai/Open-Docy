@@ -265,12 +265,6 @@ onMounted(() => {
                 <div>
                     My AI Agents
                 </div>
-                <div class="flex gap-[6px]">Looking for another agent? Visit here
-                    <span class="c-[#2E2BD9] flex gap-[2px] items-center cursor-pointer" @click="onGoPreBuiltAIAgent">
-                        Pre-built AI Agents
-                        <NuxtIcon name="go-to" />
-                    </span>
-                </div>
             </div>
             <div class="flex justify-center items-center h-[150px]" v-if="isLoadingFirst">
                 <LoadingOutlined spin class="text-[20px] c-[#2E2BD9]" />

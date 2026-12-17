@@ -81,15 +81,25 @@ class DocumentTemplateManager(BaseManager):
         return await template_dao.get_query_set(**kwargs)
 
     async def create_template_record(
-            self, space_id: str, name: str, ext: str, file_path: str, field_dict=None
+            self, space_id: str, name: str, ext: str, file_path: str, field_dict=None,
+            *, skip_extract: bool = False,
     ) -> str:
         """
         Create a document upload record.
+
+        skip_extract: when True no field-extraction task is queued and the
+        template starts as active. Used by agent package import: package files
+        come from a third party and are not sent to the document parsers
+        automatically; the user marks fields or re-runs extraction instead.
         """
         if field_dict is None:
             field_dict = {}
 
         user_id = self.request.user.id
+        status = (
+            DocumentTemplateStatusEnum.active if skip_extract
+            else DocumentTemplateStatusEnum.processing
+        )
         create_template_schema = DocumentTemplateCreateSchema(
             space_id=space_id,
             name=name,
@@ -98,13 +108,13 @@ class DocumentTemplateManager(BaseManager):
             uploader=user_id,
             modifier=user_id,
             field_dict=field_dict,
-            status=DocumentTemplateStatusEnum.processing.value
+            status=status.value
         )
         try:
             document_template_obj = await template_dao.create_model(
                 self.db, create_template_schema, flush=True, commit=True
             )
-            if not field_dict:
+            if not field_dict and not skip_extract:
                 # The honker task downloads the document, extracts the table
                 # data and writes it into the document template.
                 # Direct call enqueues (equivalent to the legacy celery .delay);

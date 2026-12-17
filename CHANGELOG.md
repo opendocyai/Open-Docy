@@ -2,6 +2,17 @@
 
 Notable changes to the open-source edition (OSE), newest first.
 
+## 2026-12-17
+
+- **Added** Agent package import/export: improve the `docy agent export` / `docy agent import` CLI and README documentation, support direct import of `.docy` Agent packages, and restore the canvas, document templates and field markings, referenced sample/result files, logo, and preview image; missing references are cleaned up and reported in warnings.
+- **Added** Resource and security limits for Agent package import/export: limits on Zip entries, uncompressed size, and compression ratio; JSON size and depth; graph node and connection counts; plus path and reference validation.
+- **Fixed** The reset-password endpoint now allows only the currently logged-in user to change their own account password; cross-user requests return no permission.
+- **Fixed** Custom-node save now validates `agent_code` ownership and isolates variable data so variables are not accidentally written to extra fields.
+- **Changed** Imported document templates no longer trigger extraction tasks automatically; fields can be marked manually or extraction can be triggered again.
+- **Changed** Storage unavailability now returns an explicit 503; the S3 client has connect/read timeouts and retry limits, and local storage error handling is aligned with S3.
+- **Added** Complete the chain of 18 Alembic database migration scripts so new environments can create tables through migrations.
+- **Added** Add tests for Agent package storage, custom-node static extraction, reset-password permissions, image scanning, and template import extraction, and expand Agent package Zip tests.
+
 ## 2026-11-05
 
 - **Removed** Chroma and the knowledge-base runtime: `ai/vector_store/`, `knowledge_function` / `knowledge_service` / `knowledge_node_utils`, the `file_verify` dispatch and `CHROMA_PERSIST_DIR`. Knowledge is a commercial-edition feature, so none of this was reachable in Open Docy; the locked Knowledge entry stays in the node palette.
@@ -15,7 +26,7 @@ Notable changes to the open-source edition (OSE), newest first.
 
 - **Changed** Translated all Chinese comments in `.gitignore` to English.
 - **Changed** ai packaging (`powershell.ps1`) now strips `.gitignore` and `requirements.txt` from the zips; full 15-zip matrix rebuilt and verified (no Chinese, correct structure).
-- **Changed** Docker image rebuilt from the refreshed ai package and pushed to `opendocy/open-docy:latest` (digest `sha256:8e24cb511abe237ef19175ee5e3e6b19afdf75622d9ef3fe03ea0893d0a25a8c`, verified against registry + Docker Hub API).
+- **Changed** Docker image rebuilt from the refreshed ai package and pushed to `opendocy/open-docy:latest` (digest `sha256:3d27cf829a6f55128d6864ce66e5e6cbe6dd48e8b6a0543e832bd73273e0fa47`, verified against registry + Docker Hub API).
 
 ## 2026-11-03
 
