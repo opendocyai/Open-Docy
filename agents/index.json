@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-21T11:58:32Z",
+  "agents": [
+    {
+      "id": "docy-business-card-reader",
+      "name": "Docy Business Card Reader",
+      "description": "Docy Business Card Reader converts business card images or PDFs into structured contacts. It extracts name, title, company, phone, email, address & website, then exports a clean CSV ready for CRM import.",
+      "category": "Others",
+      "logo": null,
+      "file": "docy-business-card-reader.docy",
+      "url": "https://opendocy-agents-market.s3.ap-southeast-2.amazonaws.com/agents/Others/docy-business-card-reader/1ca428786002/docy-business-card-reader.docy",
+      "sha256": "1ca4287860024d0a688031e55b23e1b1202f99d5c2fd638e28be86dec1b10c0a",
+      "size": 97558,
+      "format_version": 1,
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "industrial-lease-contract-extractor",
+      "name": "Industrial Lease Contract Extractor",
+      "description": "This AI agent extracts and structures the key terms from Australian industrial lease agreements—parties, premises, term/options, rent and reviews, outgoings, security, make-good, assignment, insurance, and key obligations—then outputs a clean Fact Sheet summary.",
+      "category": "Property",
+      "logo": null,
+      "file": "industrial-lease-contract-extractor.docy",
+      "url": "https://opendocy-agents-market.s3.ap-southeast-2.amazonaws.com/agents/Property/industrial-lease-contract-extractor/67d99228eb3a/industrial-lease-contract-extractor.docy",
+      "sha256": "67d99228eb3a9480116165db0582e83e1398fff0822e7d75ccc06f699f8fc281",
+      "size": 23534964,
+      "format_version": 1,
+      "updated_at": "2026-12-21"
+    }
+  ]
+}

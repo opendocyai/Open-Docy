@@ -2,14 +2,9 @@
 
 > **The open-source Agent OS for decisions you can audit.**
 > Open Docy is the self-hosted edition of Docy AI. Compose AI agents on a visual canvas from nodes that extract, check, branch, search, write and ask a person. Run them on documents (PDF, DOC/DOCX, XLS/XLSX, PPT/PPTX, JPG/JPEG/PNG, TXT, JSON, CSV, ZIP) on your own infrastructure, and keep the record of what each one decided and why — through the web UI and a REST API with webhook event push. The only runtime dependency is SQLite.
+
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
 [![Python](https://img.shields.io/badge/python-3.11--3.13-blue.svg)](https://www.python.org/)
-
-https://github.com/user-attachments/assets/6fd1aaf4-0a96-4639-b97d-4a2a3293db0d
-
-*Install Open Docy: a real run on a clean Mac.*
-
-If Open Docy is useful to you, a star on this repo helps other people find it.
 
 Open Docy is the open-source edition of the Docy AI platform: proprietary modules (billing, marketplace) are stripped, and heavy runtime dependencies (Redis, RabbitMQ, Celery, PostgreSQL) are replaced with lightweight, self-contained alternatives.
 
@@ -17,7 +12,7 @@ Open Docy is the open-source edition of the Docy AI platform: proprietary module
 
 ## Contents
 
-- [Features](#features) · [Use cases](#use-cases) · [Screenshots](#screenshots) · [Quick Start](#quick-start) · [Docker Compose](#docker-compose) · [CLI](#cli) · [Documentation](#documentation) · [Open Docy vs Docy AI](#open-docy-vs-docy-ai) · [What this project is not](#what-this-project-is-not) · [Contributing](#contributing) · [License](#license) · [Third-party licenses](THIRD_PARTY_NOTICES.md)
+- [Features](#features) · [Use cases](#use-cases) · [Screenshots](#screenshots) · [Quick Start](#quick-start) · [Agent catalog](agents/README.md) · [Docker Compose](#docker-compose) · [CLI](#cli) · [Documentation](#documentation) · [Open Docy vs Docy AI](#open-docy-vs-docy-ai) · [What this project is not](#what-this-project-is-not) · [Contributing](#contributing) · [License](#license) · [Third-party licenses](THIRD_PARTY_NOTICES.md)
 
 ## Features
 
@@ -193,7 +188,7 @@ Interactive API docs (Swagger UI) are served at `/docs` while the server is runn
 
 Open Docy is the free, self-hosted edition of the Docy AI Agent OS. Both editions use the same node types, so an agent designed in Open Docy carries over to Docy AI — cloud or on-premise — without redesign.
 
-**Agents exported from Docy AI import directly into Open Docy.** Export an agent you created in Docy AI as a `.docy` package, then import it with the CLI. No conversion step is needed:
+**Agents exported from Docy AI import directly into Open Docy.** Export an agent you created in Docy AI as a `.docy` package, or download a ready-made one from the [agent catalog](agents/README.md), then import it with the CLI. No conversion step is needed:
 
 ```bash
 uv run docy agent import --file my-agent.docy --email user@example.com   # --name renames it
