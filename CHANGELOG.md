@@ -7,20 +7,15 @@ Notable changes to the open-source edition (OSE), newest first.
 - **Changed** The default model is now `openai:gpt-6.2-sol`, because OpenAI shut down `gpt-5` on 2026-12-11. Existing installations must do both: set `MODEL_DEFAULT=openai:gpt-6.2-sol` in `.env`, and update the AI plugin (`uv run docy install-ai`) or the Docker image (`docker compose pull && docker compose up -d`).
 - **Fixed** An empty `MODEL_DEFAULT` now falls back to the default model. Docker Compose passes an empty value when the variable is not set, which made AI tasks fail.
 
-## 2026-11-26
+## 2026-12-17
 
-- **Docs** README now states that agents exported from Docy AI import directly into Open Docy with `docy agent import`, and the CLI section lists `docy agent export` / `docy agent import`.
-
-## 2026-11-25
-
-- **Fixed** the Docker image leaking the legacy `src/backend/dist` tree: `.dockerignore` is now an allowlist and the Dockerfile copies only `src/backend/docy` and `src/frontend/dist-web`, so the plaintext AI source and its `.env` can no longer enter the image.
-- **Fixed** OSE account takeover via `POST /api/v1/auth/user/reset-password`: the form email must now match the authenticated user; cross-user resets return `NoPermission`.
-- **Added** `docker/scan_image.py` (with `tests/test_scan_image.py`): exports `/app` from an image and fails the release when it finds allowlist violations, forbidden files, non-pyarmor AI code, credential patterns, or values from local settings files; `--artifact` scans wheel/sdist builds too.
-- **Fixed** `scripts/webhook_receiver.py` contained hardcoded API/webhook credentials and ignored its `--api-key`/`--secret` arguments; it now uses only the values passed on the command line.
-- **Changed** `tests/test_security_guard.py` generates its "real secrets" at runtime instead of embedding values that matched the production settings file.
-- **Changed** wheel/sdist hatch excludes so local AI source, databases, and environment files do not enter build artifacts.
-- **Docs** Docker release instructions now require `python docker/scan_image.py` to pass before pushing.
-- **Removed** the 2026-11-04 digest entry for the affected image build.
+- **Added** Agent package import/export: improve the `docy agent export` / `docy agent import` CLI and README documentation, support direct import of `.docy` Agent packages, and restore the canvas, document templates and field markings, referenced sample/result files, logo, and preview image; missing references are cleaned up and reported in warnings.
+- **Added** Resource and security limits for Agent package import/export: limits on Zip entries, uncompressed size, and compression ratio; JSON size and depth; graph node and connection counts; plus path and reference validation.
+- **Fixed** The reset-password endpoint now allows only the currently logged-in user to change their own account password; cross-user requests return no permission.
+- **Fixed** Custom-node save now validates `agent_code` ownership and isolates variable data so variables are not accidentally written to extra fields.
+- **Changed** Imported document templates no longer trigger extraction tasks automatically; fields can be marked manually or extraction can be triggered again.
+- **Changed** Storage unavailability now returns an explicit 503; the S3 client has connect/read timeouts and retry limits, and local storage error handling is aligned with S3.
+- **Added** Add tests for Agent package storage, custom-node static extraction, reset-password permissions, image scanning, and template import extraction, and expand Agent package Zip tests.
 
 ## 2026-11-05
 
