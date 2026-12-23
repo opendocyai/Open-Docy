@@ -2,6 +2,11 @@
 
 Notable changes to the open-source edition (OSE), newest first.
 
+## 2026-12-23
+
+- **Changed** The default model is now `openai:gpt-6.2-sol`, because OpenAI shut down `gpt-5` on 2026-12-11. Existing installations must do both: set `MODEL_DEFAULT=openai:gpt-6.2-sol` in `.env`, and update the AI plugin (`uv run docy install-ai`) or the Docker image (`docker compose pull && docker compose up -d`).
+- **Fixed** An empty `MODEL_DEFAULT` now falls back to the default model. Docker Compose passes an empty value when the variable is not set, which made AI tasks fail.
+
 ## 2026-11-26
 
 - **Docs** README now states that agents exported from Docy AI import directly into Open Docy with `docy agent import`, and the CLI section lists `docy agent export` / `docy agent import`.

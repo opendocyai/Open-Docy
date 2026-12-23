@@ -139,6 +139,8 @@ docker compose pull && docker compose up -d
 
 Secrets and data live in the volumes, so updates never lose them.
 
+> **Upgrading from an image published before 2026-12-23:** OpenAI shut down `gpt-5` on 2026-12-11. If your `.env` still contains `MODEL_DEFAULT=openai:gpt-5`, change it to `MODEL_DEFAULT=openai:gpt-6.2-sol` before you update, otherwise agent tasks will fail.
+
 ## Limitations
 
 - **amd64 only** — the image targets `linux/amd64` and arm64 images are not built or supported (the encrypted plugin does ship `linux.aarch64` builds, but no arm64 image is published).

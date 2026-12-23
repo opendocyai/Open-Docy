@@ -77,12 +77,12 @@ The AI plugin reads credentials and model routing from the environment (a `.env`
 
 | Variable | Meaning |
 |---|---|
-| `OPENAI_API_KEY` | **Required** for the default model `openai:gpt-5`; used by OpenAI, OpenRouter and embedding providers |
-| `MODEL_DEFAULT` | Main chat model, format `provider:model` (default `openai:gpt-5`) |
+| `OPENAI_API_KEY` | **Required** for the default model `openai:gpt-6.2-sol`; used by OpenAI, OpenRouter and embedding providers |
+| `MODEL_DEFAULT` | Main chat model, format `provider:model` (default `openai:gpt-6.2-sol`) |
 | `MODEL_FALLBACK` | Optional second model, same format; automatically used after the main model fails and retries are exhausted. Requires the matching provider key, otherwise it is disabled with a startup notice |
 | `EMBEDDING_PROVIDER` | Optional `openai` or `openrouter`. Unset = the RAG fallback for field extraction is disabled |
 | `MISTRAL_API_KEY` | For `mistralai:<model>` |
-| `OPENROUTER_API_KEY` | For `openrouter:<vendor>/<model>` — routes any vendor (e.g. `openrouter:anthropic/claude-sonnet-4`, `openrouter:google/gemini-2.5-pro`) |
+| `OPENROUTER_API_KEY` | For `openrouter:<vendor>/<model>` — routes any vendor (e.g. `openrouter:anthropic/claude-sonnet-5.6`, `openrouter:google/gemini-3.8-flash`) |
 | `ANTHROPIC_API_KEY` / `ANTHROPIC_AUTH_TOKEN` | For Anthropic-direct integrations |
 | `TAVILY_API_KEY` | WebSearch / text-extraction nodes; unset = those features are disabled |
 | `LANGSMITH_API_KEY` | Optional LangSmith tracing (commented out in `.env.sample`) |
@@ -101,8 +101,8 @@ Two variables are supported but not listed in `.env.sample` (add them only when 
 Model format examples:
 
 ```ini
-MODEL_DEFAULT=openai:gpt-5
-MODEL_FALLBACK=openrouter:openai/gpt-4.1
+MODEL_DEFAULT=openai:gpt-6.2-sol
+MODEL_FALLBACK=openrouter:openai/gpt-6-luna
 EMBEDDING_PROVIDER=openai
 ```
 
