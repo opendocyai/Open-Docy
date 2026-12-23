@@ -5,6 +5,7 @@
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
 [![Python](https://img.shields.io/badge/python-3.11--3.13-blue.svg)](https://www.python.org/)
+
 https://github.com/user-attachments/assets/6fd1aaf4-0a96-4639-b97d-4a2a3293db0d
 
 *Install Open Docy: a real run on a clean Mac.*
