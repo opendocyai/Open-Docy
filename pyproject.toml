@@ -1,6 +1,6 @@
 [project]
 name = "open_docy"
-version = "0.0.1"
+version = "0.2.0"
 description = "Open-source document automation and AI agent workflow server (FastAPI + Typer CLI)"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"

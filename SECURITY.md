@@ -20,7 +20,7 @@ We will acknowledge receipt within 5 working days and aim to publish a fix (and 
 
 | Version | Supported |
 |---|---|
-| 0.0.1 (current) | Yes |
+| 0.2.0 (current) | Yes |
 
 Only the latest release receives security fixes.
 
